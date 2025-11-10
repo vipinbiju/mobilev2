@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Brain Tumor Classifier{% endblock %}
+
+{% block content %}
+<header class="p-5 mb-4 bg-light rounded-3 text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Welcome to BrainScan AI 🧠</h1>
+        <p class="col-md-8 fs-4 mx-auto">
+            An educational demonstration of a deep learning model classifying **MRI scans** for four types: **Glioma, Meningioma, Pituitary tumors, and No Tumor.**
+        </p>
+        <hr class="my-4">
+        <p>Log in or register to upload an image and receive a real-time prediction.</p>
+        <a class="btn btn-primary btn-lg me-2" href="{{ url_for('predict') }}" role="button">Start Prediction</a>
+        {% if not 'email' in session %}
+            <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('register') }}" role="button">Register Now</a>
+        {% endif %}
+    </div>
+</header>
+<div class="row">
+    <div class="col-md-4">
+        <h2>Upload & Analyze</h2>
+        <p>Securely upload a brain MRI scan image (JPG/PNG).</p>
+    </div>
+    <div class="col-md-4">
+        <h2>Deep Learning Model</h2>
+        <p>The image is processed and analyzed by a pre-trained **Convolutional Neural Network (CNN)**.</p>
+    </div>
+    <div class="col-md-4">
+        <h2>View History</h2>
+        <p>All your past predictions are saved to your personalized dashboard for review.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h2 class="text-center mb-4">Analysis Complete!</h2>
+
+        <div class="card shadow-lg">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Prediction Summary</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 text-center mb-3">
+                        <h5>Uploaded Image</h5>
+                        <img src="{{ img_path }}" class="img-fluid rounded border p-1" alt="Uploaded MRI Scan">
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Model Output</h5>
+                        <table class="table table-bordered">
+                            <tr>
+                                <th class="bg-light">Predicted Class:</th>
+                                <td><strong class="text-primary">{{ result }}</strong></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Confidence Score:</th>
+                                <td><strong class="text-danger">{{ confidence | round(2) }}%</strong></td>
+                            </tr>
+                        </table>
+                        
+                        <p class="mt-4">
+                            Your result has been saved to your **<a href="{{ url_for('dashboard') }}">Dashboard</a>**.
+                        </p>
+                        <a href="{{ url_for('predict') }}" class="btn btn-secondary mt-2">Analyze Another Image</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <p class="text-muted text-center mt-3 small">
+            Always consult a medical professional for diagnosis.
+        </p>
+    </div>
+</div>
+{% endblock %}

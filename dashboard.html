@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📋 Your Prediction History</h2>
+
+{% if predictions %}
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Date/Time</th>
+                <th scope="col">Image</th>
+                <th scope="col">Prediction Result</th>
+                <th scope="col">Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prediction in predictions %}
+            <tr>
+                <th scope="row">{{ loop.revindex }}</th>
+                <td>{{ prediction.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                <td>
+                    <img src="{{ url_for('static', filename='uploads/' + prediction.image_filename) }}" 
+                         alt="Uploaded Scan" style="max-height: 75px; max-width: 75px;" class="img-thumbnail">
+                </td>
+                <td><strong class="text-success">{{ prediction.prediction_result }}</strong></td>
+                <td>
+                    <a href="{{ url_for('static', filename='uploads/' + prediction.image_filename) }}" target="_blank" class="btn btn-sm btn-info text-white">View Full Image</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info text-center" role="alert">
+    You have not made any predictions yet. Go to the <a href="{{ url_for('predict') }}">Prediction page</a> to start!
+</div>
+{% endif %}
+{% endblock %}
